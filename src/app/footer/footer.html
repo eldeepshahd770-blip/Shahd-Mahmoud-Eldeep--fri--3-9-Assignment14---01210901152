@@ -1,0 +1,73 @@
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-col brand">
+      <div class="logo">
+        <span>ع</span>
+        <strong>عدسة</strong>
+      </div>
+      <p>مدونة متخصصة في فن التصوير الفوتوغرافي، نشارك معكم أسرار المحترفين ونصائح عملية.</p>
+
+      <div class="social">
+        <a href="https://www.youtube.com" target="_blank" aria-label="YouTube">
+          <i class="fa-brands fa-youtube"></i>
+        </a>
+
+        <a href="https://www.linkedin.com" target="_blank" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+
+        <a href="https://github.com" target="_blank" aria-label="GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+
+        <a href="https://x.com/?lang=ar" target="_blank" aria-label="X">
+          <i class="fa-brands fa-x-twitter"></i>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>استكشف</h4>
+      <ul>
+        <li><a routerLink="/home">الرئيسية</a></li>
+        <li><a routerLink="/blog">المدونة</a></li>
+        <li><a routerLink="/whoweare">من نحن </a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>التصنيفات</h4>
+      <ul>
+        <li>
+          <a [routerLink]="'/blog'" [queryParams]="{ category: 'إضاءة' }"> إضاءة </a>
+        </li>
+
+        <li>
+          <a [routerLink]="'/blog'" [queryParams]="{ category: 'بورتريه' }"> بورتريه </a>
+        </li>
+
+        <li>
+          <a [routerLink]="'/blog'" [queryParams]="{ category: 'مناظر طبيعية' }"> مناظر طبيعية </a>
+        </li>
+
+        <li>
+          <a [routerLink]="'/blog'" [queryParams]="{ category: 'تقنيات' }"> تقنيات </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>ابقى على اطلاع</h4>
+      <p>اشترك للحصول على أحدث المقالات والتحديثات.</p>
+
+      <input type="email" placeholder="أدخل بريدك الإلكتروني" />
+      <button>اشترك</button>
+    </div>
+  </div>
+  <hr />
+  <div class="footer-bottom d-flex justify-content-between">
+    <div><p>© 2026.عدسة صُنع بكل ❤️ جميع الحقوق محفوظة</p></div>
+    <div>
+      <a class="m-3" routerLink="/privacy-policy"> سياسة الخصوصية</a>
+      <a routerLink="/service-condition">شروط الخدمة</a>
+    </div>
+  </div>
+</footer>

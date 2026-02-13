@@ -1,0 +1,51 @@
+.error-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fff4e6, #ffe0c2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Tajawal, system-ui, -apple-system, sans-serif;
+
+}
+
+.error-card {
+    background: #fff;
+    padding: 50px 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(255, 122, 0, 0.2);
+    max-width: 400px;
+}
+
+.error-card h1 {
+    font-size: 96px;
+    margin: 0;
+    color: #ff7a00;
+}
+
+.error-card h2 {
+    margin: 10px 0;
+    color: #333;
+}
+
+.error-card p {
+    color: #666;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.btn-home {
+    display: inline-block;
+    padding: 12px 28px;
+    background-color: #ff7a00;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.btn-home:hover {
+    background-color: #e66f00;
+    transform: translateY(-2px);
+}

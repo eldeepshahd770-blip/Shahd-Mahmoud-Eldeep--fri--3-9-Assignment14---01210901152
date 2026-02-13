@@ -1,0 +1,40 @@
+.page-bg {
+    min-height: 100vh;
+    background-image: url("/images/part.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    direction: rtl;
+    font-family: Tajawal, system-ui, -apple-system, sans-serif;
+
+}
+
+.content {
+    text-align: center;
+    color: #fff;
+}
+
+.icon {
+    width: 70px;
+    height: 70px;
+    background: rgba(255, 122, 0, 0.15);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 32px;
+    color: #FF6900;
+}
+
+h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #bbb;
+}

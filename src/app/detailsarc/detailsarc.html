@@ -1,0 +1,31 @@
+@if (post) {
+  <section class="blog-detail">
+    <div class="container">
+      <div class="category-badge">
+        {{ post.category }}
+      </div>
+
+      <h1 class="title">
+        {{ post.title }}
+      </h1>
+
+      <div class="meta">
+        <div class="author">
+          <img [src]="post.author.avatar" alt="{{ post.author.name }}" />
+          <div>
+            <span class="name">{{ post.author.name }}</span>
+            <span class="date">{{ post.date }} • {{ post.readTime }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="featured-image">
+        <img [src]="post.image" alt="{{ post.title }}" />
+      </div>
+
+      <div class="content">
+        {{ post.content }}
+      </div>
+    </div>
+  </section>
+}

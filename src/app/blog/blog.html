@@ -1,0 +1,76 @@
+<section class="hero">
+  <div class="overlay"></div>
+
+  <div class="hero-content">
+    <div class="badge">
+      <span>مدونتنا</span>
+      <i class="dot"></i>
+    </div>
+
+    <h1>استكشف <span>مقالاتنا</span></h1>
+
+    <p>اكتشف الدروس والرؤى وأفضل الممارسات للتطوير الحديث</p>
+  </div>
+</section>
+
+<section class="cardsar">
+  <div class="blog-controls">
+    <div class="search-box">
+      <input type="text" placeholder="       ابحث في المقالات..." (input)="onSearch($event)" />
+      <i class="fa-solid fa-magnifying-glass me-3 ms-3"></i>
+    </div>
+
+    <div class="tabs">
+      @for (cat of categories; track cat) {
+        <button class="tab" [class.active]="activecategry === cat" (click)="filterByCategory(cat)">
+          {{ cat === 'all' ? 'جميع المقالات' : cat }}
+        </button>
+      }
+    </div>
+  </div>
+  <div class="top-bar">
+    <div class="articles-count">عرض {{ selected.length }} مقالات</div>
+    <div class="view-toggle">
+      <button [class.active]="viewMode === 'list'" (click)="setView('list')">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <button [class.active]="viewMode === 'grid'" (click)="setView('grid')">
+        <i class="fa-solid fa-grip"></i>
+      </button>
+    </div>
+  </div>
+
+  <div
+    class="cards-container"
+    [class.grid]="viewMode === 'grid'"
+    [class.list]="viewMode === 'list'"
+  >
+    @for (item of selected; track item.id) {
+      <div [routerLink]="['/blog', item.id]" class="card">
+        <div class="card-image w-100">
+          <img [src]="item.image" alt="{{ item.category }}" />
+          <span class="category">{{ item.category }}</span>
+        </div>
+        <div class="card-content w-100">
+          <div class="meta">
+            <span class="reading-time">{{ item.readTime }}</span>
+            <span class="date">{{ item.date }}</span>
+          </div>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.excerpt }}</p>
+          <div class="author position-relative">
+            <img [src]="item.author.avatar" alt="{{ item.author.name }}" />
+            <div>
+              <span class="name"> {{ item.author.name }}</span>
+              <span class="role"> {{ item.author.role }}</span>
+            </div>
+            <div class="arrow">
+              <i class="fa-solid fa-angle-left"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>

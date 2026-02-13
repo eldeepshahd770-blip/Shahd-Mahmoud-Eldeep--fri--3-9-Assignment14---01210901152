@@ -1,0 +1,234 @@
+<section class="hero">
+  <div class="hero-content">
+    <div class="welcome-badge">
+      <span class="dot"></span>
+      <span class="dot blink"></span>
+      <span class="text">مرحبًا بك في عدسة</span>
+    </div>
+
+    <h1 class="hero-title p-3">
+      اكتشف <span>فن</span><br />
+      التصوير الفوتوغرافي
+    </h1>
+
+    <p class="hero-desc">انغمس في أسرار المحترفين ونصائح عملية لتطوير مهاراتك في <br />التصوير.</p>
+
+    <div class="hero-actions">
+      <a routerLink="/blog" class="btn btn-primary">
+        استكشف المقالات <i class="fa-solid fa-arrow-left-long transition"></i>
+      </a>
+      <a routerLink="/whoweare" class="btn btn-outline">
+        <i class="fa-solid fa-circle-info"></i> اعرف المزيد</a
+      >
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <span><i class="fa-solid fa-newspaper"></i></span>
+        <span class="stat-number">+50</span>
+        <span class="stat-label">مقالة</span>
+      </div>
+      <div class="stat">
+        <span><i class="fa-solid fa-users"></i></span>
+        <span class="stat-number">+10 ألف</span>
+        <span class="stat-label">قارئ</span>
+      </div>
+      <div class="stat">
+        <span><i class="fa-solid fa-folder-open"></i></span>
+        <span class="stat-number">4</span>
+        <span class="stat-label">تصنيفات</span>
+      </div>
+
+      <div class="stat">
+        <span><i class="fa-solid fa-pen-nib"></i></span>
+        <span class="stat-number">6</span>
+        <span class="stat-label">كاتب</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="featured-articles">
+  <div class="container">
+    <div class="section-head">
+      <div class="badge">
+        <span class="dot"></span>
+        <span class="dot blink"></span>
+        مميز
+      </div>
+
+      <h2>مقالات مختارة</h2>
+      <p>محتوى منتقى لبدء رحلة تعلمك</p>
+
+      <a routerLink="/blog" class="btn-outline-arc">
+        عرض الكل <i class="fa-solid fa-angle-left"></i>
+      </a>
+    </div>
+    @for (post of topThreePosts; track post.id) {
+      <div class="article-card">
+        <div class="card-image">
+          <span class="star">★ مميز</span>
+          <img [src]="post.image" alt="article" />
+        </div>
+        <div class="card-content">
+          <div class="meta">
+            <span class="tag">{{ post.category }}</span>
+            <span class="time"> <i class="fa-regular fa-clock"></i> {{ post.readTime }} </span>
+          </div>
+
+          <h3>{{ post.title }}</h3>
+
+          <p>
+            {{ post.excerpt }}
+          </p>
+
+          <div class="footer">
+            <div class="author">
+              <img [src]="post.author.avatar" alt="person" />
+              <div>
+                <span>{{ post.author.name }}</span>
+                <small>{{ post.date }}</small>
+              </div>
+            </div>
+            <a [routerLink]="['/blog', post.id]" class="read-more">
+              اقرأ المقال <i class="fa-solid fa-arrow-left"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="categories-section">
+  <div class="section-header">
+    <div class="welcome-badge">
+      <span class="dot"></span>
+      <span class="dot blink"></span>
+      <span class="text">التصنيفات</span>
+    </div>
+    <h2>استكشف حسب الموضوع</h2>
+    <p>اعثر على محتوى مصمم حسب اهتماماتك</p>
+  </div>
+
+  <div class="categories-grid">
+    <div class="category-card">
+      <div class="icon-box">
+        <i class="fa-solid fa-sliders"></i>
+      </div>
+      <h3>تقنيات</h3>
+      <span>5 مقالة</span>
+    </div>
+
+    <div class="category-card">
+      <div class="icon-box">
+        <i class="fa-solid fa-mountain-sun"></i>
+      </div>
+      <h3>مناظر طبيعية</h3>
+      <span>2 مقالة</span>
+    </div>
+
+    <div class="category-card">
+      <div class="icon-box">
+        <i class="fa-solid fa-user"></i>
+      </div>
+      <h3>بورتريه</h3>
+      <span>3 مقالة</span>
+    </div>
+
+    <div class="category-card">
+      <div class="icon-box">
+        <i class="fa-solid fa-sun"></i>
+      </div>
+      <h3>إضاءة</h3>
+      <span>3 مقالة</span>
+    </div>
+
+    <div class="category-card">
+      <div class="icon-box">
+        <i class="fa-solid fa-sun"></i>
+      </div>
+      <h3>معدات</h3>
+      <span>3 مقالة</span>
+    </div>
+  </div>
+</section>
+
+<section class="recent">
+  <div class="container">
+    <div class="section-head">
+      <div class="badge">
+        <span class="dot"></span>
+        <span class="dot blink"></span>
+        الأحدث
+      </div>
+
+      <h2>أحدث المقالات</h2>
+
+      <p>محتوي جديد طازج من المطبعة</p>
+
+      <a routerLink="/blog" class="btn-outline-rec">
+        عرض جميع المقالات <i class="fa-solid fa-arrow-left-long"></i>
+      </a>
+    </div>
+    <div class="cards-container">
+      @for (item of selected; track item.id) {
+        <div [routerLink]="['/blog', item.id]" class="card">
+          <div class="card-image w-100">
+            <img [src]="item.image" alt="{{ item.category }}" />
+            <span class="category">{{ item.category }}</span>
+          </div>
+          <div class="card-content w-100">
+            <div class="meta">
+              <span class="reading-time">{{ item.readTime }}</span>
+              <span class="date">{{ item.date }}</span>
+            </div>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.excerpt }}</p>
+            <div class="author position-relative">
+              <img [src]="item.author.avatar" alt="{{ item.author.name }}" />
+              <div>
+                <span class="name"> {{ item.author.name }}</span>
+                <span class="role"> {{ item.author.role }}</span>
+              </div>
+              <div class="arrow">
+                <i class="fa-solid fa-angle-left"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="newsletter-section">
+  <div class="newsletter-card">
+    <div class="icon-box-new">
+      <i class="fa-regular fa-envelope"></i>
+    </div>
+
+    <h2>اشترك في <span>نشرتنا الإخبارية</span></h2>
+
+    <p>احصل على نصائح التصوير الحصرية ودروس جديدة مباشرة في بريدك الإلكتروني</p>
+
+    <div class="newsletter-form">
+      <input type="email" placeholder="أدخل بريدك الإلكتروني" />
+      <button>اشترك الآن</button>
+    </div>
+
+    <div class="newsletter-footer">
+      <div class="avatars">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" />
+        <img src="https://randomuser.me/api/portraits/men/45.jpg" />
+        <img src="https://randomuser.me/api/portraits/men/67.jpg" />
+      </div>
+
+      <div class="info-text">
+        <span>انضم 10,000+ مصور </span>
+        <span>. بدون إزعاج </span>
+        <span>. الغاء الاشتراك في أي وقت</span>
+      </div>
+    </div>
+  </div>
+</section>
